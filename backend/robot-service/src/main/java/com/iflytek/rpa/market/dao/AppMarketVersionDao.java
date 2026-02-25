@@ -30,6 +30,11 @@ public interface AppMarketVersionDao extends BaseMapper<AppMarketVersion> {
 
     Integer deleteAppVersion(@Param("appId") String appId, @Param("marketId") String marketId);
 
+    /**
+     * 根据市场ID批量逻辑删除应用版本
+     */
+    Integer deleteVersionByMarketId(@Param("marketId") String marketId);
+
     AppMarketVersion getLatestAppVersionInfo(MarketResourceDto marketResourceDto);
 
     @Select("select * " + "from app_market_version "

@@ -38,6 +38,11 @@ public interface AppMarketResourceDao extends BaseMapper<AppMarketResource> {
     Integer deleteApp(
             @Param("appId") String appId, @Param("marketId") String marketId, @Param("tenantId") String tenantId);
 
+    /**
+     * 根据市场ID批量逻辑删除应用资源
+     */
+    Integer deleteResourceByMarketId(@Param("marketId") String marketId);
+
     @Select("select * " + "from app_market_resource "
             + "where app_id = #{appId} and market_id = #{marketId} and deleted = 0")
     AppMarketResource getAppResource(@Param("appId") String appId, @Param("marketId") String marketId);

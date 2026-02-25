@@ -7,7 +7,9 @@ import com.iflytek.rpa.common.feign.entity.TenantExpirationDto;
 import com.iflytek.rpa.common.feign.entity.User;
 import com.iflytek.rpa.market.dao.AppMarketDao;
 import com.iflytek.rpa.market.dao.AppMarketDictDao;
+import com.iflytek.rpa.market.dao.AppMarketResourceDao;
 import com.iflytek.rpa.market.dao.AppMarketUserDao;
+import com.iflytek.rpa.market.dao.AppMarketVersionDao;
 import com.iflytek.rpa.market.entity.AppMarket;
 import com.iflytek.rpa.market.entity.AppMarketDo;
 import com.iflytek.rpa.market.entity.AppMarketUser;
@@ -48,6 +50,12 @@ public class AppMarketServiceImpl implements AppMarketService {
 
     @Autowired
     private AppMarketUserDao appMarketUserDao;
+
+    @Autowired
+    private AppMarketResourceDao appMarketResourceDao;
+
+    @Autowired
+    private AppMarketVersionDao appMarketVersionDao;
 
     @Autowired
     private IdWorker idWorker;
@@ -335,10 +343,8 @@ public class AppMarketServiceImpl implements AppMarketService {
         // 删除市场,删除关联的应用，删除关联的成员
         appMarketDao.deleteMarket(appMarket.getMarketId());
         appMarketUserDao.deleteAllUser(appMarket.getMarketId());
-
-        // TODO : v 5.0 后续添加  删除所有的resource 和 关联的version
-        //        appMarketResourceDao.deleteResource(appMarket.getMarketId());
-        //        appMarketVersionDao.deletVersion(appMarket.getMarketId());
+        appMarketResourceDao.deleteResourceByMarketId(appMarket.getMarketId());
+        appMarketVersionDao.deleteVersionByMarketId(appMarket.getMarketId());
 
         return AppResponse.success(true);
     }

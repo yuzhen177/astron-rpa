@@ -153,6 +153,14 @@
             and tenant_id = #{tenantId} and deleted = 0
     </update>
 
+    <update id="deleteResourceByMarketId">
+        update app_market_resource
+        set deleted = 1,
+            update_time = now()
+        where market_id = #{marketId}
+          and deleted = 0
+    </update>
+
 
     <select id="pageAllAppList" resultMap="AppMarketResourceMap">
         select
